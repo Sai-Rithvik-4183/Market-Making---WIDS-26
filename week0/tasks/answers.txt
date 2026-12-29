@@ -10,4 +10,4 @@ Your answer: because the value of the inventory might have decreased as the mark
 
 2. Look at the inventory line. What does it do over time, and why could that be dangerous?
 
-Your answer:
+Your answer:It keeps wandering up and down instead of staying near 0 (it drops to about -10, goes up to around +20, and ends near +12). That's risky because if the price keeps moving against the shares you're holding, you can lose money fast or run out of room to take more trades.
