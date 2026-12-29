@@ -43,7 +43,9 @@ def random_walk(n_steps, start=100.0, step_size=1.0, seed=None):
     Example: random_walk(3, start=100) might give [100, 101, 100, 99]
     """
     # TODO
-    raise NotImplementedError("Task 2: write random_walk")
+    rng = np.random.default_rng(seed)
+    steps = rng.choice([-step_size, step_size], size=n_steps)
+    return np.concatenate(([start], start + np.cumsum(steps)))
 
 
 # ---------- Task 3: your first market maker ----------
@@ -66,4 +68,30 @@ def simulate_market_maker(prices, half_spread, trade_prob, seed=None):
     Returns two NumPy arrays, each the same length as `prices`.
     """
     # TODO
-    raise NotImplementedError("Task 3: write simulate_market_maker")
+    rng = np.random.default_rng(seed)
+    n = len(prices)
+
+    cash = 0.0
+    inventory = 0
+
+    pnl_arr = np.zeros(n, dtype=float)
+    inv_arr = np.zeros(n, dtype=int)
+
+    for t in range(n):
+        bid = prices[t] - half_spread
+        ask = prices[t] + half_spread
+
+        u = rng.random()
+        if u < trade_prob:
+            # Seller hits your bid -> BUY 1 at bid
+            inventory += 1
+            cash -= bid
+        elif u < 2 * trade_prob:
+            # Buyer lifts your ask -> SELL 1 at ask
+            inventory -= 1
+            cash += ask
+
+        inv_arr[t] = inventory
+        pnl_arr[t] = cash + inventory * prices[t]
+
+    return pnl_arr, inv_arr
