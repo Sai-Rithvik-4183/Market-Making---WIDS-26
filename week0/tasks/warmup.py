@@ -21,7 +21,10 @@ def total_cost(trades):
     Hint: loop over the list and unpack each tuple:  for price, qty in trades:
     """
     # TODO
-    raise NotImplementedError("warm-up: write total_cost")
+    total=0
+    for price,qty in trades:
+        total+=price*qty
+    return total
 
 
 def count_sides(orders):
@@ -33,9 +36,11 @@ def count_sides(orders):
                           {"side": "buy", "qty": 1}])  -> {"buy": 6, "sell": 2}
              count_sides([]) -> {"buy": 0, "sell": 0}
     """
-    # TODO
-    raise NotImplementedError("warm-up: write count_sides")
-
+    totals={"buy":0,"sell":0}
+    for order in orders:
+        side=order["side]
+        totals[side]+=order["qty"]
+    return totals
 
 def best_quotes(bids, asks):
     """`bids` and `asks` are lists of prices people have quoted.
@@ -46,8 +51,16 @@ def best_quotes(bids, asks):
              best_quotes([], [101]) -> (None, 101)
     """
     # TODO
-    raise NotImplementedError("warm-up: write best_quotes")
-
+    best_bid=max(bids)
+    if bids:
+      best_bid = max(bids)
+    else:
+      best_bid = None
+    if asks:
+      best_ask=min(asks) 
+    else:
+      best_ask=None
+    return (best_bid,best_ask)
 
 def clean_prices(raw):
     """`raw` is a list of strings from a messy data file. Some aren't numbers.
@@ -58,7 +71,15 @@ def clean_prices(raw):
     Hint: float("N/A") raises a ValueError. Look up try / except.
     """
     # TODO
-    raise NotImplementedError("warm-up: write clean_prices")
+    
+    cleaned = []
+    for item in raw:
+        try:
+            cleaned.append(float(item))
+        except ValueError:
+            continue
+    return cleaned
+    
 
 
 # ====================== Part B: NumPy (no loops!) ======================
@@ -74,7 +95,7 @@ def returns(prices):
     Hint: prices[1:] and prices[:-1] are the array shifted by one.
     """
     # TODO
-    raise NotImplementedError("warm-up: write returns")
+    return (prices[1:] - prices[:-1]) / prices[:-1]
 
 
 def moving_average(prices, window):
@@ -85,7 +106,11 @@ def moving_average(prices, window):
     Hint: np.cumsum helps, or look up np.convolve. A loop is fine here if you're stuck.
     """
     # TODO
-    raise NotImplementedError("warm-up: write moving_average")
+    averages = []
+    for i in range(len(prices) - window + 1):
+        chunk = prices[i : i + window]
+        averages.append(np.mean(chunk))
+    return np.array(averages)
 
 
 def big_moves(prices, threshold):
