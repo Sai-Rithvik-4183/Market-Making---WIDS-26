@@ -51,7 +51,6 @@ def best_quotes(bids, asks):
              best_quotes([], [101]) -> (None, 101)
     """
     # TODO
-    best_bid=max(bids)
     if bids:
       best_bid = max(bids)
     else:
