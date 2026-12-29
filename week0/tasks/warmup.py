@@ -121,7 +121,9 @@ def big_moves(prices, threshold):
     Hint: np.diff, np.abs, then a boolean mask with np.where. Mind the off-by-one!
     """
     # TODO
-    raise NotImplementedError("warm-up: write big_moves")
+    diffs = np.abs(np.diff(prices))
+    indices = np.where(diffs > threshold)[0]
+    return indices + 1
 
 
 def normalize(x):
@@ -131,7 +133,7 @@ def normalize(x):
     Example: normalize(np.array([1, 2, 3])) -> array([-1.2247, 0., 1.2247])
     """
     # TODO
-    raise NotImplementedError("warm-up: write normalize")
+    return (x - np.mean(x)) / np.std(x)
 
 
 def max_drawdown(pnl):
@@ -143,4 +145,6 @@ def max_drawdown(pnl):
     Hint: np.maximum.accumulate(pnl) gives the highest value seen so far at each step.
     """
     # TODO
-    raise NotImplementedError("warm-up: write max_drawdown")
+    peaks = np.maximum.accumulate(pnl)
+    drawdowns = peaks - pnl
+    return np.max(drawdowns)
