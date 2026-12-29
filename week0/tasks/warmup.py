@@ -38,7 +38,7 @@ def count_sides(orders):
     """
     totals={"buy":0,"sell":0}
     for order in orders:
-        side=order["side]
+        side=order["side"]
         totals[side]+=order["qty"]
     return totals
 
